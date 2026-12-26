@@ -1,0 +1,131 @@
+            <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrepMaster Academy - Online Test Preparation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <h1 class="logo" onclick="switchPage('home')">🎓 PrepMaster Academy</h1>
+            <nav class="nav-links">
+                <button id="nav-home" class="active" onclick="switchPage('home')">Home & Courses</button>
+                <button id="nav-quiz" onclick="switchPage('quiz')">Mock Test (Quiz)</button>
+                <button id="nav-register" onclick="switchPage('register')">Enroll Now</button>
+                <button id="nav-admin" onclick="switchPage('admin')">Admin Dashboard</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- PAGE 1: Home & Study Fields -->
+    <main id="page-home" class="container app-page">
+        <section class="hero-banner">
+            <h2>Achieve Top Scores in Entry & Competitive Exams</h2>
+            <p>Structured preparation for MDCAT, ECAT, CSS, and General Recruitment Tests across all study fields.</p>
+            <button class="btn btn-primary" onclick="switchPage('quiz')">Start Free Practice Test</button>
+        </section>
+
+        <h3 class="section-title">Explore Study Fields & Test Modules</h3>
+        <div id="courses-grid" class="grid"></div>
+    </main>
+
+    <!-- PAGE 2: Interactive Practice Quiz -->
+    <main id="page-quiz" class="container app-page hidden">
+        <div class="quiz-box">
+            <div class="quiz-header">
+                <h3>Quick Entry Test Assessment</h3>
+                <select id="quiz-subject" onchange="loadQuiz()">
+                    <option value="General">General Knowledge & Math</option>
+                    <option value="Medical">Medical (Biology/Chemistry)</option>
+                    <option value="Engineering">Engineering (Physics/Math)</option>
+                </select>
+            </div>
+            <div id="quiz-questions-container"></div>
+            <button class="btn btn-success" onclick="submitQuiz()" style="margin-top: 20px;">Submit Test & View Score</button>
+            <div id="quiz-result" class="result-banner hidden"></div>
+        </div>
+    </main>
+
+    <!-- PAGE 3: Student Registration -->
+    <main id="page-register" class="container app-page hidden">
+        <div class="form-wrapper">
+            <div class="form-card">
+                <h3>Student Admission & Portal Registration</h3>
+                <form id="admissionForm" onsubmit="handleRegistration(event)">
+                    <div class="form-group">
+                        <label>Full Name:</label>
+                        <input type="text" id="stu-name" placeholder="e.g., Ali Raza" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address:</label>
+                        <input type="email" id="stu-email" placeholder="e.g., ali@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Select Target Test / Field:</label>
+                        <select id="stu-field">
+                            <option value="MDCAT (Pre-Medical)">MDCAT (Pre-Medical)</option>
+                            <option value="ECAT (Pre-Engineering)">ECAT (Pre-Engineering)</option>
+                            <option value="CSS / PMS (Competitive)">CSS / PMS (Competitive)</option>
+                            <option value="Computer Science / IT">Computer Science / IT</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Complete Registration</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- PAGE 4: Admin Dashboard (Students & Quiz Scores) -->
+    <main id="page-admin" class="container app-page hidden">
+        <h2 class="section-title">Academy Admin Dashboard (Live MongoDB Data)</h2>
+        
+        <div class="admin-grid">
+            <!-- Registered Students Table -->
+            <div class="table-card">
+                <h3>📋 Registered Students</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Selected Field</th>
+                        </tr>
+                    </thead>
+                    <tbody id="students-table-body">
+                        <tr><td colspan="3">Loading students...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Quiz Scores Table -->
+            <div class="table-card">
+                <h3>🏆 Mock Test Scores</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Score</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scores-table-body">
+                        <tr><td colspan="3">Loading scores...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        &copy; 2026 PrepMaster Test Preparation Academy | Empowering Students Nationwide
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
